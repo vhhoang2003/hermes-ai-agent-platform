@@ -41,7 +41,7 @@ Sequence diagram: [`architecture/desktop-gateway-sequence.mmd`](../architecture/
 | Failure containment | Every exception (including bugs) becomes one identical opaque error; the agent cannot probe *why* a call was refused (reasons are in the audit log only). | `server.handle_call`; test `test_backend_exception_fails_closed` |
 
 ### Observed production traffic (owner's machine, `audit.jsonl`)
-Counts of recorded entries: 4 blocked requests (all denied), 3+3+5+3 successful health/display/permission/version calls, 9 of 11 `list_windows` ok, 8 of 15 `snapshot` ok. The denials include the intended refusal tests and failures when no eligible window existed. These are small, informal counts - not a benchmark.
+Counts of recorded entries: 4 blocked requests (all denied), 3+3+5+3 successful health/display/permission/version calls, 9 of 11 `list_windows` ok, 8 of 15 `snapshot` ok. The audit log records only tool name and status, so the *reason* for each denial or failure is not recoverable from it. These are small, informal counts - not a benchmark.
 
 ## Authorization overhead (measured)
 In-process, null backend, audit writing to a temp file (`scripts/benchmark.py`): allowed call p50 **666 us**, p95 924 us (n=6,000); unauthorized call p50 711 us, p95 1.0 ms; 1,800/1,800 unauthorized attempts rejected. Most of this is the audit file append. A real snapshot takes ~1.4 s (owner's earlier measurement recorded in the skill; not reproduced here), so overhead is negligible by comparison. The live desktop path was **not** benchmarked here.
