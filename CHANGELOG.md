@@ -1,5 +1,10 @@
 # Changelog
-## [1.0.0] - unreleased (pending owner approval)
+## [1.0.0] - unreleased (content approved; publication pending)
+
+Owner approved, for this release: employer/ownership clearance, the AI-assisted
+authorship statement, MIT licensing for the 13 hardware-engineering skills
+(front-matter still reads `LicenseRef-Local`; the repository LICENSE governs),
+and publication of the sanitized LLM routing topology.
 ### Added
 - Browser execution router (7 tiers), UIA/vision bridges, Playwright workflows, regression tests (31).
 - Desktop security gateway (readable refactor of the production design) with 24 unit tests.
