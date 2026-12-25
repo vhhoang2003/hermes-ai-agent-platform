@@ -1,0 +1,8 @@
+model 3 7 487
+model 11 4 340
+model 5 5 659
+PASS reset, synthetic setup/hold and resource tradeoff
+1 PASS sends=429 receives=426 stalls=469
+17 PASS sends=440 receives=439 stalls=432
+43 PASS sends=467 receives=466 stalls=422
+101 PASS sends=451 receives=448 stalls=486
