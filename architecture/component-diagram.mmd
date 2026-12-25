@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph Upstream["Upstream / third-party"]
+        Hermes[Hermes Agent v1.0.6]
+        OmniRoute[OmniRoute 3.8.x]
+        CDPMCP[chrome-devtools-mcp 1.17]
+        PW[Playwright]
+        AD[agent-desktop 1.4.1 UIA CLI]
+        WS[workspace-mcp]
+    end
+    subgraph Original["This repository (designed by owner, AI-assisted)"]
+        Router[router.py<br/>tier planner + policy blocklist]
+        WF[workflows.mjs<br/>7 read-only workflows]
+        UIA[uia-bridge.ps1]
+        VIS[vision-bridge.py]
+        BENCH[bench-resources.ps1]
+        Guard[desktop gateway<br/>policy.py + server.py]
+        Skills[custom skills<br/>13 hardware + 2 execution-layer]
+    end
+    Hermes --> Router
+    Router -. recommends .-> CDPMCP
+    Router -. recommends .-> WF --> PW
+    Router -. recommends .-> UIA
+    Router -. recommends .-> VIS --> OmniRoute
+    Router -. recommends .-> Guard --> AD
+    Hermes --> Guard
+    Hermes --> CDPMCP
+    Hermes --> WS
+    Hermes --> OmniRoute
+    Hermes --> Skills

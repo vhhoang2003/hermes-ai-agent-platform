@@ -1,0 +1,17 @@
+flowchart LR
+    U([Owner]) -->|chat| D[Hermes Desktop / Webapp]
+    U -->|mobile chat| TG[Telegram bot]
+    D --> H
+    TG --> GW[Hermes gateway process]
+    GW --> H
+    subgraph Host["Single Windows host (all local)"]
+        H[Hermes Agent core<br/>upstream]
+        H -->|OpenAI-compatible HTTP<br/>127.0.0.1| OR[OmniRoute gateway<br/>upstream]
+        H -->|stdio MCP| GWS[google-workspace MCP<br/>read-only, core tier]
+        H -->|stdio MCP| CDP[chrome-devtools MCP]
+        H -->|stdio MCP| GUARD[[desktop gateway<br/>this repo]]
+        H -.->|advisory plan| RT[[browser execution router<br/>this repo]]
+        H --- MEM[(Hermes memory + SQLite<br/>upstream)]
+    end
+    OR -->|OAuth / API key| LLM[(LLM providers)]
+    GWS -->|OAuth, read-only| GAPI[(Google APIs)]

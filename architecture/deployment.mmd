@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph Host["Windows 11 workstation"]
+        subgraph Procs["Processes"]
+            HG[hermes gateway service]
+            HD[Hermes desktop app]
+            ORN[omniroute node server :20128]
+            MC1[workspace-mcp child]
+            MC2[chrome-devtools-mcp child]
+            MC3[desktop gateway child]
+        end
+        FS[(Local files and SQLite)]
+        CH[Automation Chrome profile]
+    end
+    Cloud[(LLM providers, Google, Telegram)]
+    HG --- FS
+    ORN --- FS
+    MC2 --> CH
+    ORN --> Cloud
+    HG --> Cloud

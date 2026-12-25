@@ -1,0 +1,14 @@
+flowchart TD
+    H[Hermes request<br/>model=combo-master] --> M{combo-master<br/>strategy: auto}
+    M --> C1[combo-code<br/>priority: model A then B]
+    M --> C2[combo-long-context<br/>priority: model C then D]
+    M --> C3[combo-reasoning<br/>priority: E then F then G]
+    C1 --> R{Success?}
+    C2 --> R
+    C3 --> R
+    R -- yes --> OUT[Stream response]
+    R -- no --> RT[maxRetries=1, delay 2000 ms]
+    RT --> NXT[Next model in priority order]
+    NXT --> R
+    CB[(Circuit breaker per provider/connection)] -. gates .-> R
+    Q[(Quota snapshots)] -. informs .-> M

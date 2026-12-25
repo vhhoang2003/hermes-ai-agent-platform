@@ -1,0 +1,22 @@
+{
+  "_comment": "Sanitized template of the combo topology. Model ids and connection ids are placeholders; fill in your own.",
+  "combos": [
+    {"name": "combo-code", "strategy": "priority",
+     "models": [{"model": "<provider-a>/<model-1>", "connectionId": "<connection-id-a>"},
+                {"model": "<provider-b>/<model-2>", "connectionId": "<connection-id-b>"}],
+     "config": {"maxRetries": 1, "retryDelayMs": 2000, "fallbackDelayMs": 0, "handoffThreshold": 0.85,
+                "maxMessagesForSummary": 30, "maxComboDepth": 3, "trackMetrics": true}},
+    {"name": "combo-long-context", "strategy": "priority",
+     "models": [{"model": "<provider-c>/<long-context-model>", "connectionId": "<connection-id-c>"},
+                {"model": "<provider-a>/<model-3>", "connectionId": "<connection-id-a>"}]},
+    {"name": "combo-reasoning", "strategy": "priority",
+     "models": [{"model": "<provider-b>/<model-4>", "connectionId": "<connection-id-b>"},
+                {"model": "<provider-a>/<model-5>", "connectionId": "<connection-id-a>"},
+                {"model": "<provider-d>/<model-6>", "connectionId": "<connection-id-d>"}]},
+    {"name": "combo-master", "strategy": "auto",
+     "models": [{"kind": "combo-ref", "comboName": "combo-code"},
+                {"kind": "combo-ref", "comboName": "combo-long-context"},
+                {"kind": "combo-ref", "comboName": "combo-reasoning"}]}
+  ],
+  "api_key_policy": {"allowed_combos": ["combo/*"]}
+}

@@ -1,0 +1,17 @@
+flowchart TD
+    A[Task text] --> B{Matches BLOCKED pattern?}
+    B -- yes --> X[Refuse and explain]
+    B -- no --> C[Collect SIGNALS matches]
+    C --> D{Any match?}
+    D -- no --> E[Default: cdp]
+    D -- yes --> F[Sort by specificity then tier rank]
+    F --> G[Chosen tier + fallback ladder]
+    E --> G
+    G --> H{Confirm verb present?<br/>submit / delete / pay ...}
+    H -- yes --> I[requires_confirmation = true]
+    H -- no --> J[Return plan]
+    I --> J
+    J --> K[Agent calls the named tool itself]
+    K --> L{Tool failed?}
+    L -- yes --> M[Agent tries next tier in ladder<br/>judgement by the agent, not coded]
+    L -- no --> N[Done]

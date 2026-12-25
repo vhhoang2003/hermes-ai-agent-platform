@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    participant H as Hermes Agent
+    participant G as Desktop gateway
+    participant P as policy.validate_request
+    participant L as Lease (single holder)
+    participant B as Backend (vendor CLI)
+    participant A as audit.jsonl
+    H->>G: tools/call name, arguments
+    G->>A: requested (tool name or "blocked")
+    G->>P: allowlist + exact arg keys + value shape
+    alt not allowed
+        P-->>G: Denied(reason)
+        G->>A: denied-or-failed (reason)
+        G-->>H: opaque error
+    else allowed
+        G->>L: try-acquire (non-blocking)
+        alt busy
+            L-->>G: refuse
+            G-->>H: opaque error
+        else acquired
+            G->>B: verify SHA-256 pin, spawn, start kill timer
+            B->>B: window identity checks (PID, exe, profile, flags, title)
+            B-->>G: labels only
+            G->>A: ok
+            G-->>H: ok + data
+        end
+    end

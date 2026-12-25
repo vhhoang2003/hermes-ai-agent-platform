@@ -1,0 +1,16 @@
+flowchart LR
+    subgraph Trusted["Local trust zone (127.0.0.1 / local files)"]
+        Hermes[Hermes] -->|prompt + tool results| OR[OmniRoute]
+        Hermes --> SDB[(state.db sessions)]
+        Hermes --> MEMF[(MEMORY.md / USER.md)]
+        OR --> OSDB[(OmniRoute SQLite:<br/>usage, quota, combos)]
+        Hermes --> GUARD[[desktop gateway]] --> AUD[(audit.jsonl<br/>tool + status only)]
+        CHR[Automation Chrome profile<br/>isolated from user profiles]
+    end
+    subgraph External["External services"]
+        OR -->|prompts leave the machine| P[(LLM providers)]
+        Hermes -->|read-only| G[(Google APIs)]
+        Hermes -->|Bot API| T[(Telegram)]
+    end
+    UNTRUSTED[[Web page content]] -->|treated as DATA only| Hermes
+    CHR --> UNTRUSTED

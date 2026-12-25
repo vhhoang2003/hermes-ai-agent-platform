@@ -1,0 +1,44 @@
+{
+  "env": {
+    "python": "3.13.5",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 12
+  },
+  "router_plan_inprocess": {
+    "n": 6200,
+    "p50_us": 23.6,
+    "p95_us": 48.0,
+    "max_us": 2100.8
+  },
+  "router_cli_spawn": {
+    "n": 30,
+    "p50_ms": 83.4,
+    "p95_ms": 97.5
+  },
+  "gateway_allowed_call_overhead_with_audit": {
+    "n": 6000,
+    "p50_us": 666.4,
+    "p95_us": 923.7,
+    "max_us": 6654.4
+  },
+  "gateway_unauthorized": {
+    "attempts": 1800,
+    "rejected": 1800,
+    "n": 1800,
+    "p50_us": 711.4,
+    "p95_us": 1001.0,
+    "max_us": 11728.6
+  },
+  "watchdog_kill_1s": {
+    "n": 5,
+    "mean_s": 1.008,
+    "max_s": 1.011
+  },
+  "not_benchmarked": [
+    "end-to-end agent latency",
+    "live desktop snapshot",
+    "LLM routing latency (see docs/performance.md for observed gateway logs)",
+    "task completion rate",
+    "CPU under load"
+  ]
+}

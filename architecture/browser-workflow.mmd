@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant A as Agent
+    participant R as router.py plan
+    participant S as web_search (API tier)
+    participant W as workflows.mjs (Playwright, headless)
+    A->>R: "research these suppliers"
+    R-->>A: tier + ladder + confirm flag
+    A->>S: discovery (never scrape search engines)
+    S-->>A: URLs
+    A->>W: research {urls}
+    W->>W: launch Chrome, block image/font/media
+    W->>W: extract text per URL, read-only
+    W-->>A: JSON rows
+    W->>W: close browser (no resident process)

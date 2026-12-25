@@ -1,0 +1,8 @@
+'extract the pricing table from a JS-heavy page'        -> cdp     confirm=False ladder=cdp>pw>uia>vision>manual
+'block images while scraping 50 product pages'          -> pw      confirm=False ladder=pw>cdp>uia>vision>manual
+'read the value in the address bar'                     -> uia     confirm=False ladder=uia>cdp>pw>vision>manual
+'describe the canvas visualisation'                     -> vision  confirm=False ladder=vision>cdp>pw>uia>manual
+'summarize my gmail inbox'                              -> api     confirm=False ladder=api>cdp>pw>uia>vision>manual
+'submit the purchase order form'                        -> manual  confirm=True  ladder=manual>cdp>pw>uia>vision
+'export the session cookies from chrome'                -> BLOCKED (CREDENTIAL POLICY)
+'read the clipboard contents'                           -> BLOCKED (CLIPBOARD POLICY)

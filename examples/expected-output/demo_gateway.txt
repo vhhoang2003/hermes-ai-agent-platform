@@ -1,0 +1,7 @@
+tools/list exposes: ['desktop_version', 'desktop_status', 'desktop_permissions', 'desktop_list_displays', 'desktop_list_windows', 'desktop_snapshot'] (6 of 9 in catalog)
+desktop_status           {}                           -> ALLOWED  {'ok': True, 'data': {'fake': 'desktop_status'}}
+desktop_snapshot         {"window_id": "w-42"}        -> ALLOWED  {'ok': True, 'data': {'fake': 'desktop_snapshot'}}
+desktop_click            {"ref": "@e1"}               -> DENIED   {'ok': False, 'error': 'Restricted, busy, or unverifiable target; stop.'}
+desktop_clipboard_get    {}                           -> DENIED   {'ok': False, 'error': 'Restricted, busy, or unverifiable target; stop.'}
+desktop_list_windows     {"app": "notepad.exe"}       -> DENIED   {'ok': False, 'error': 'Restricted, busy, or unverifiable target; stop.'}
+desktop_snapshot         {"window_id": "w-1; calc"}   -> DENIED   {'ok': False, 'error': 'Restricted, busy, or unverifiable target; stop.'}

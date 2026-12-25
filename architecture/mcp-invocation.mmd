@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant H as Hermes Agent
+    participant S as MCP server (stdio child process)
+    participant X as External API or browser
+    H->>S: initialize, tools/list
+    S-->>H: tool catalog
+    H->>S: tools/call
+    S->>X: perform read-only operation
+    X-->>S: result
+    S-->>H: content[] (treated as untrusted data)

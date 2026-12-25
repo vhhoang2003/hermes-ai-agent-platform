@@ -1,0 +1,10 @@
+flowchart LR
+    T[Conversation turn] --> SDB[(state.db: sessions + messages, SQLite WAL, FTS5)]
+    T -->|agent decides| MEM[memory tool]
+    MEM --> MM[MEMORY.md 2200 char cap]
+    MEM --> UM[USER.md 1375 char cap]
+    MM -->|injected every session| CTX[System prompt]
+    UM --> CTX
+    SK[skills/ SKILL.md] -->|loaded on demand| CTX
+    SDB -->|session_search on demand| CTX
+    CTX --> LLM
